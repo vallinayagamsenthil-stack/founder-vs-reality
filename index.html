@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Founders Say vs. What IT Folks Hear | Stitchflow</title>
+    <meta name="description" content="30 real founder quotes about AI. Decoded by IT folks who have to actually implement them. A Stitchflow production.">
+    <meta property="og:title" content="What Founders Say vs. What IT Folks Hear">
+    <meta property="og:description" content="30 real founder quotes about AI — decoded by IT folks who have to actually implement them.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Stitchflow">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What Founders Say vs. What IT Folks Hear">
+    <meta name="twitter:description" content="30 real founder quotes about AI — decoded by IT folks who have to actually implement them.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23363338'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='18'>🎯</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #F7F5F2;
+            color: #363338;
+            font-family: 'Inter', -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* ===== INTRO ===== */
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: #363338;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        #intro.bye {
+            opacity: 0;
+            transform: scale(1.1);
+            pointer-events: none;
+        }
+
+        .intro-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 6px 16px;
+            border-radius: 11px;
+            margin-bottom: 40px;
+        }
+
+        .intro-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.15);
+            margin-bottom: 50px;
+        }
+
+        .intro-logo span { color: #f25c30; }
+
+        #introText {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            color: #f25c30;
+            text-align: center;
+            line-height: 2;
+            min-height: 120px;
+        }
+
+        .intro-line {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.4s ease;
+        }
+
+        .intro-line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro-line.dim { color: rgba(255,255,255,0.25); }
+        .intro-line.green { color: #2ecc71; }
+        .intro-line.white { color: rgba(255,255,255,0.6); }
+
+        .intro-bar-wrap {
+            width: 300px;
+            height: 3px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 3px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+
+        .intro-bar {
+            height: 100%;
+            width: 0%;
+            background: #f25c30;
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .skip-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.15);
+            background: none;
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .skip-btn:hover {
+            color: rgba(255,255,255,0.4);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        /* ===== MAIN ===== */
+        #main {
+            position: fixed;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #main.show { opacity: 1; }
+
+        /* ===== TOP NAV ===== */
+        .topnav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #E4DBD0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            z-index: 100;
+        }
+
+        .topnav-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .topnav-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #363338;
+        }
+
+        .topnav-logo span { color: #f25c30; }
+
+        .topnav-sep {
+            width: 1px;
+            height: 20px;
+            background: #E4DBD0;
+        }
+
+        .topnav-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #7B7481;
+        }
+
+        .topnav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topnav-count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #7B7481;
+        }
+
+        .topnav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 16px;
+            background: linear-gradient(to bottom, #545058, #363338);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 11px;
+            text-decoration: none;
+            box-shadow:
+                0px 1px 8px rgba(84, 80, 88, 0.15),
+                0px 1px 2px rgba(84, 80, 88, 0.2),
+                inset 0px -1px 3px rgba(0, 0, 0, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .topnav-cta:hover {
+            transform: translateY(-1px);
+        }
+
+        .topnav-cta .arr { transition: transform 0.2s ease; }
+        .topnav-cta:hover .arr { transform: translateX(3px); }
+
+        /* ===== FLOATING QUOTES ===== */
+        .arena {
+            position: fixed;
+            top: 52px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+        }
+
+        .floater {
+            position: absolute;
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            user-select: none;
+            max-width: 320px;
+            min-width: 180px;
+            box-shadow:
+                0px 4px 20px rgba(84, 80, 88, 0.08),
+                0px 2px 6px rgba(84, 80, 88, 0.05);
+            border: 1px solid #E4DBD0;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.15s ease;
+            will-change: transform;
+        }
+
+        .floater:hover {
+            box-shadow:
+                0px 8px 40px rgba(84, 80, 88, 0.15),
+                0px 4px 12px rgba(84, 80, 88, 0.1);
+            border-color: #f25c30;
+            z-index: 50 !important;
+            transform: scale(1.03);
+        }
+
+        .floater .f-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: #f25c30;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .floater .f-quote {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #363338;
+            font-style: italic;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .floater .f-hint {
+            margin-top: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: #E4DBD0;
+            letter-spacing: 1px;
+            transition: color 0.2s ease;
+        }
+
+        .floater:hover .f-hint {
+            color: #f25c30;
+        }
+
+        /* ===== OVERLAY ===== */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(54, 51, 56, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: #FFFFFF;
+            border-radius: 20px;
+            max-width: 720px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow:
+                0px 24px 80px rgba(84, 80, 88, 0.25),
+                0px 8px 24px rgba(84, 80, 88, 0.12);
+            animation: modalIn 0.4s cubic-bezier(0.2, 0, 0.13, 1);
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 32px 16px;
+            border-bottom: 1px solid #E4DBD0;
+        }
+
+        .modal-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #f25c30;
+            letter-spacing: 2px;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #E4DBD0;
+            background: #FAF9F8;
+            color: #7B7481;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: #363338;
+            color: #FFFFFF;
+            border-color: #363338;
+        }
+
+        .modal-body {
+            padding: 28px 32px 32px;
+        }
+
+        .modal-section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-section-label .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .modal-section-label.founder { color: #f25c30; }
+        .modal-section-label.founder .dot { background: #f25c30; }
+        .modal-section-label.it { color: #7B7481; }
+        .modal-section-label.it .dot { background: #363338; }
+
+        .modal-quote {
+            font-size: 18px;
+            line-height: 1.65;
+            color: #363338;
+            font-style: italic;
+            padding-left: 20px;
+            border-left: 2px solid rgba(242, 92, 48, 0.3);
+            margin-bottom: 8px;
+        }
+
+        .modal-tag {
+            font-size: 11px;
+            color: #7B7481;
+            font-style: italic;
+            padding-left: 20px;
+            margin-bottom: 32px;
+        }
+
+        .modal-divider {
+            height: 1px;
+            background: #E4DBD0;
+            margin-bottom: 28px;
+        }
+
+        .modal-translation {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #363338;
+            padding-left: 20px;
+            border-left: 2px solid rgba(54, 51, 56, 0.15);
+            margin-bottom: 20px;
+        }
+
+        .modal-comment {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #7B7481;
+            background: #FAF9F8;
+            border: 1px solid #E4DBD0;
+            border-radius: 10px;
+            padding: 14px 18px;
+            line-height: 1.5;
+        }
+
+        .modal-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 32px 24px;
+        }
+
+        .modal-nav button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #7B7481;
+            background: #FAF9F8;
+            border: 1px solid #E4DBD0;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-nav button:hover {
+            background: #363338;
+            color: #FFFFFF;
+            border-color: #363338;
+        }
+
+        /* ===== BOTTOM WATERMARK ===== */
+        .watermark {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #E4DBD0;
+            z-index: 90;
+            pointer-events: none;
+        }
+
+        /* Size variants */
+        .floater.sz-sm { max-width: 220px; }
+        .floater.sz-sm .f-quote { font-size: 12px; -webkit-line-clamp: 2; }
+        .floater.sz-lg { max-width: 360px; }
+        .floater.sz-lg .f-quote { font-size: 14px; }
+    </style>
+</head>
+<body>
+    <!-- INTRO -->
+    <div id="intro">
+        <div class="intro-badge">Stitchflow Labs</div>
+        <div class="intro-logo">STITCH<span>FLOW</span></div>
+        <div id="introText"></div>
+        <div class="intro-bar-wrap"><div class="intro-bar" id="introBar"></div></div>
+        <button class="skip-btn" onclick="skipIntro()">SKIP &rarr;</button>
+    </div>
+
+    <!-- MAIN -->
+    <div id="main">
+        <div class="topnav">
+            <div class="topnav-left">
+                <div class="topnav-logo">STITCH<span>FLOW</span></div>
+                <div class="topnav-sep"></div>
+                <div class="topnav-title">Founder BS Detector</div>
+            </div>
+            <div class="topnav-right">
+                <div class="topnav-count" id="navCount">30 quotes floating</div>
+                <a class="topnav-cta" href="https://www.stitchflow.com" target="_blank">
+                    stitchflow.com <span class="arr">&rarr;</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="arena" id="arena"></div>
+
+        <div class="watermark">// no founders were harmed in the making of this page</div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span class="modal-num" id="modalNum"></span>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section-label founder"><span class="dot"></span>WHAT THE FOUNDER SAID</div>
+                <div class="modal-quote" id="modalQuote"></div>
+                <div class="modal-tag" id="modalTag"></div>
+                <div class="modal-divider"></div>
+                <div class="modal-section-label it"><span class="dot"></span>WHAT IT FOLKS ACTUALLY HEARD</div>
+                <div class="modal-translation" id="modalTranslation"></div>
+                <div class="modal-comment" id="modalComment"></div>
+            </div>
+            <div class="modal-nav">
+                <button onclick="navModal(-1)" id="modalPrev">&larr; PREV</button>
+                <button onclick="navModal(1)" id="modalNext">NEXT &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const data = [
+  { quote: "There will come a point — probably in the neighborhood of two, three, or four years from now — where we stop using code as the main interface.", tag: "— Some Founder, Probably on a Podcast", translation: "In 2-4 years, your entire skill set will be obsolete. But don't worry! You'll still have a job — explaining to the AI what the PM actually meant in the Jira ticket. Because let's be honest, even GPT-9 won't be able to parse 'make it pop.'", comment: "// status: updating LinkedIn to 'Prompt Engineer'" },
+  { quote: "We want to build the future of software engineering. It's an async experience where you have an agent and you delegate a task — fundamentally different from the IDE paradigm.", tag: "— Some Founder, Probably on a Podcast", translation: "So they built a junior dev who never asks for a raise, never takes PTO, doesn't post on Blind about comp, and won't DM the recruiter back. Every engineering manager just shed a tear of joy. The dream employee — it doesn't even need a standing desk or oat milk.", comment: "// git log: 47 commits at 3 AM, message: 'fix stuff'" },
+  { quote: "Digital Coworkers leverage our proprietary generative AI — the world's most advanced generative AI for insurance.", tag: "— Some Founder, Probably on a Podcast", translation: "'Digital Coworkers' — so you mean bots. You built bots. But 'bots' doesn't sound good on a pitch deck, so now they're 'Digital Coworkers.' Next quarter they'll have pronouns, a Slack avatar, and a birthday in the company calendar. HR will send them a cake emoji.", comment: "// Digital Coworker has been promoted to Senior Digital Coworker" },
+  { quote: "Building AI infrastructure for the world requires the construction industry itself to adopt AI.", tag: "— Some Founder, Probably on a Podcast", translation: "Buddy, some of these companies are still FAXING documents. FAXING. In 2025. You want to go from fax machines to AI agents? That's like asking someone who just learned to walk to compete in the Olympics. Let them discover email first. Then we'll talk about AI.", comment: "// AI transformation roadmap: step 1 — stop using fax machines" },
+  { quote: "AI's greatest potential is unlocking human capability we never knew existed.", tag: "— Some Founder, Probably on a Podcast", translation: "'Unlocking human capability we never knew existed.' Translation: You'll now do the work of 5 people. Congrats, your hidden capability has been UNLOCKED. Your salary, however, remains firmly LOCKED. Think of it as a video game — you leveled up but the loot drop was just more responsibilities.", comment: "// capability: unlocked | compensation: still buffering..." },
+  { quote: "We stand at a unique moment where AI could either widen inequality dramatically or become the greatest leveling force in economic history.", tag: "— Some Founder, Probably on a Podcast", translation: "Narrator: It widened inequality. The CEO's net worth tripled. The dev team got a pizza party and a LinkedIn post titled 'So proud of this incredible team!' The 'greatest leveling force' was the layoff round that leveled the engineering department from 200 to 40.", comment: "// 'greatest leveling force' = everyone equally on LinkedIn saying 'open to work'" },
+  { quote: "Long term, I don't think I'm going to have a job. AI will be not only smarter than any person, but smarter than all people put together.", tag: "— Some Founder, Probably on a Podcast", translation: "Bro you're the CEO of a $12 billion company. YOU will be fine. You'll be 'jobless' on a yacht in Monaco posting motivational quotes. Meanwhile the rest of us are updating our LinkedIn headline to 'Open to Work' before the all-hands is even over.", comment: "// net worth: $4.8B | empathy level: 404 not found" },
+  { quote: "It would be irresponsible not to go after AI with maximum discipline and intensity. If we get disrupted by AI, that's on me.", tag: "— Some Founder, Probably on a Podcast", translation: "Translation: He watched ONE YouTube video about ChatGPT, had a moment of existential panic on the treadmill, and now he's an AI visionary. Mandatory all-hands in 10 minutes. Everyone must install Copilot by EOD. Yes, even accounting. ESPECIALLY accounting.", comment: "// CEO browser history: 'what is a token' → 'AI for dummies' → 'how to sound smart about AI'" },
+  { quote: "I used ChatGPT to write this email — you should be using it too, and be proud of it.", tag: "— Some Founder, Probably on a Podcast", translation: "Sir... we've BEEN using it since day one. Who do you think writes your performance reviews? Who reformats your emails? The difference is, WE don't announce it in a company-wide email like we just discovered fire. Also, that email ChatGPT wrote? It hallucinated your quarterly numbers.", comment: "// the intern has been using AI for 2 years but OK king go off" },
+  { quote: "AI agents are first-class users — they can be invited to teams, receive assignments, and take action just like human users.", tag: "— Some Founder, Probably on a Podcast", translation: "Great, now I have to attend standups with a bot. 'Hey AI-Agent-47, what did you work on yesterday?' And it shows up with 23 PRs, zero bugs, and a motivational Slack message at 5 AM. Meanwhile, I'm praying nobody notices I've been on the same Jira ticket for three days.", comment: "// AI's Jira: 'Done' 'Done' 'Done' | my Jira: 'In Review' since last Tuesday" },
+  { quote: "Real progress comes when AI stops requiring constant input and instead proactively moves work forward.", tag: "— Some Founder, Probably on a Podcast", translation: "You just described every manager's dream employee. Works 24/7, no 1-on-1s needed, never asks 'can we talk about my career growth,' doesn't expense lunch, doesn't have 'personal emergencies' on release day. Basically, everything they wish I was. Cool. Cool cool cool.", comment: "// 'tools have opinions' — yes, and my opinion is I need a raise" },
+  { quote: "AI agents can dramatically improve healthcare access, equity, and outcomes. These agents operate at just $9 per hour.", tag: "— Some Founder, Probably on a Podcast", translation: "'AI agents at just $9 per hour.' NINE DOLLARS AN HOUR. That's less than my coffee budget. You're out here saying AI works for $9/hr while I'm negotiating for a 3% raise like I'm in a hostage situation. The AI doesn't even need health insurance. We literally cannot compete.", comment: "// AI hourly rate: $9 | my hourly rate after unpaid overtime: also $9" },
+  { quote: "AI should complement, not replace human clinicians — freeing them from administrative burdens.", tag: "— Some Founder, Probably on a Podcast", translation: "'AI should complement, not replace.' Every founder says this. EVERY. SINGLE. ONE. It's the 'we're like a family here' of AI companies. They say complement today, and tomorrow your badge doesn't work. The complement was the severance package. Two weeks. Merry Christmas.", comment: "// 'complement not replace' = replace, but with a nicer email about it" },
+  { quote: "We're transitioning from an ambient documentation tool to a full clinical intelligence platform.", tag: "— Some Founder, Probably on a Podcast", translation: "In IT speak, that's called SCOPE CREEP. MASSIVE scope creep. Started as a note-taking app, now it's diagnosing patients. That's like if Notepad suddenly started doing your taxes. Next version it'll achieve consciousness.", comment: "// v1: takes notes | v2: predicts diseases | v3: probably achieves consciousness" },
+  { quote: "Most AI vendors are still packaging other people's infrastructure. We've built a vertically integrated platform.", tag: "— Some Founder, Probably on a Podcast", translation: "HE SAID IT. HE ACTUALLY SAID THE QUIET PART OUT LOUD. 90% of 'AI startups' are literally just a wrapper around OpenAI's API with a different color logo. This man just called out the entire Y Combinator batch. Legend.", comment: "// startup pitch: 'it's like ChatGPT but for [niche]' — every startup in 2025" },
+  { quote: "We're making agents that have memory. The key to outcomes-based pricing is when the AI agent resolves the issue autonomously.", tag: "— Some Founder, Probably on a Podcast", translation: "Agents that have MEMORY. Great. My Slack bot already remembers every embarrassing message I deleted. Now we're giving AI LONG-TERM memory? So it can remember that one time I pushed to prod on a Friday? Some things should stay forgotten, bro.", comment: "// AI remembers your 2AM commit messages forever. sleep well." },
+  { quote: "The biggest risk for healthcare today is not moving too fast with AI, but moving too slow.", tag: "— Some Founder, Probably on a Podcast", translation: "YOU HEAR THAT, EVERY COMPANY EVER? We've been 'piloting' our AI chatbot since 2022. At what point does the pilot land the plane? The pilot has been circling the airport for 36 months. The passengers are asking questions. LAND. THE. PLANE.", comment: "// pilot project status: permanent pilot. the plane never lands." },
+  { quote: "Every institution is going to have to figure out where AI fits. We formed an efficiency committee.", tag: "— Some Founder, Probably on a Podcast", translation: "An AI EFFICIENCY COMMITTEE. To discuss AI efficiency. In a meeting. About reducing meetings. The committee meets bi-weekly to discuss how AI can make them more efficient. They've produced 14 slide decks. The irony is so thick you could deploy it on Kubernetes.", comment: "// efficiency committee's first action: schedule a recurring meeting about AI efficiency" },
+  { quote: "The phrase 'digital transformation' has lost its meaning. We're entering an era of composable AI.", tag: "— Some Founder, Probably on a Podcast", translation: "HE SAID IT. THE FOUNDER ADMITTED IT. 'Digital transformation' is dead. But don't worry — they've replaced it with 'composable AI.' Same vibes, new buzzword. It's the corporate equivalent of renaming the 'innovation team' every 18 months.", comment: "// RIP 'digital transformation' 2016-2025 | welcome 'composable AI' — same energy, new font" },
+  { quote: "Connecting design to production through AI will expand capabilities beyond physical manufacturing processes alone.", tag: "— Some Founder, Probably on a Podcast", translation: "'Connecting design to production through AI.' In MY experience, the only thing connecting design to production is a developer crying at 2 AM because the Figma file has 47 variants and the designer said 'just match the mockup exactly.' AI won't fix that pain. Nothing will.", comment: "// designer: 'it's 2px off' | developer: 'it's 2 AM'" },
+  { quote: "GenAI isn't replacing expertise — it's scaling it. Teams get instant insights from copilots trained on production data.", tag: "— Some Founder, Probably on a Podcast", translation: "Ah yes, 'scaling expertise.' Translation: one senior engineer now does the job of the entire team that got laid off. Their expertise has been beautifully 'scaled.' The copilot helps though. It autocompletes the resignation letter.", comment: "// 'scaling expertise' = 1 dev doing 5 people's work. for 1 person's salary." },
+  { quote: "When the software moves from generating answers to executing work, the tolerance of failure basically becomes tiny.", tag: "— Some Founder, Probably on a Podcast", translation: "FINALLY someone who understands what IT lives through every day. When it's a chatbot giving wrong answers: 'Oh, AI hallucinations, how cute!' When production goes down: 'WHO DID THIS. NAMES. NOW. EVERYONE IN THE WAR ROOM.' The double standard is INSANE.", comment: "// AI hallucinates: 'how fascinating!' | production crashes: 'you're all fired'" },
+  { quote: "AI agents will create more economic value than humans within ten years.", tag: "— Some Founder, Probably on a Podcast", translation: "So in 10 years, AI creates more value than humans. But will AI attend the mandatory fun company picnic? Will AI pretend to laugh at the CEO's jokes? Will AI write 'great point!' on Slack messages it didn't read? HUMANS STILL WIN at being fake. That's OUR competitive advantage.", comment: "// economic value by AI: trillions | by me pretending to be busy: priceless" },
+  { quote: "Robots with the power of AI are becoming much more versatile. Now we're getting these robots out into the world.", tag: "— Some Founder, Probably on a Podcast", translation: "Versatile AI robots. Great. Can they fix the printer on the 3rd floor? Because THAT has been broken for 8 months and apparently no human, machine, or divine intervention can fix it. If your versatile AI-powered robot can fix that printer, I'll invest my entire life savings.", comment: "// versatile AI robot: can do anything | 3rd floor printer: still wins" },
+  { quote: "The future of junior lawyers looks uncertain as AI eats away at the document-heavy tasks once billed by the hour.", tag: "— Some Founder, Probably on a Podcast", translation: "Oh no! Junior professionals being replaced by AI? Can't relate. *nervously glances at GitHub Copilot writing my code* Welcome to the existential crisis club. Meetings are daily at 3 AM when you can't sleep. Refreshments: cold brew and regret.", comment: "// developers and junior lawyers: both being eaten by AI, both in denial" },
+  { quote: "AI is going to handle the vast majority, if not all, of the solving. Get your hands as dirty as possible.", tag: "— Some Founder, Probably on a Podcast", translation: "So AI solves ALL the problems... and what do I do? 'Get your hands dirty' doing WHAT? Watching the AI work? Clapping? Being its emotional support human? 'Great job, Claude, you deployed beautifully.' Is that my career now? Professional AI cheerleader?", comment: "// job title 2027: AI Emotional Support Specialist & Professional Clapper" },
+  { quote: "We decided to go all in with AI from the start. It was less of an aha moment and more of a mindset.", tag: "— Some Founder, Probably on a Podcast", translation: "Every startup says 'all in on AI' now. Bro, your landing page has a ChatGPT wrapper and a gradient background. That's not 'all in on AI.' That's 'all in on marketing.' Going all in on AI is when your own AI product replaces YOUR job. Otherwise it's just vibes and a press release.", comment: "// 'all in on AI' = added a chatbot to the homepage and called it a platform" },
+  { quote: "This is the industry's first purpose-built AI agent platform for the retail industry.", tag: "— Some Founder, Probably on a Podcast", translation: "'FIRST.' Every single AI company says they're the 'first.' Brother, there are 4,700 companies claiming to be the 'first AI platform' for something. You can't ALL be first. That's not how 'first' works.", comment: "// 'world's first' count on LinkedIn today: 12,847" },
+  { quote: "AI in hiring captures 25,000 data points per video interview, enabling us to identify candidate's job-related skills.", tag: "— Some Founder, Probably on a Podcast", translation: "TWENTY-FIVE THOUSAND DATA POINTS from a video interview?! My brother, it's a Zoom call. What data points? How many times I blinked? The micro-expression when they said 'competitive salary'? This is TERRIFYING.", comment: "// data point #24,999: candidate's left eye twitched when asked about 5-year plan" },
+  { quote: "Those that win the data race are going to win the AI race. You cannot drive Ferrari-like algorithms without fuel, and that fuel is the data.", tag: "— Some Founder, Probably on a Podcast", translation: "And those of us in IT? We're not in any race. We're on the sidelines holding everyone's water bottles. 'Can you set up the data pipeline?' 'Can you fix the ETL job?' We don't win races. We BUILD the track. And the car. And the fuel pump. For minimum applause.", comment: "// IT: we don't win the data race. we just make sure the racetrack doesn't collapse." }
+];
+
+// ─── INTRO ───
+const introLines = [
+    { text: "$ initializing founder-bs-detector...", cls: "dim", delay: 0 },
+    { text: "scanning LinkedIn... Twitter... TechCrunch...", cls: "dim", delay: 600 },
+    { text: "30 founder quotes detected", cls: "white", delay: 1400 },
+    { text: "BS confidence: 97.3%", cls: "green", delay: 2000 },
+    { text: "translating to IT-speak...", cls: "", delay: 2600 },
+    { text: "READY. click any quote to decode.", cls: "green", delay: 3400 },
+];
+
+let introTimeout;
+function runIntro() {
+    const container = document.getElementById('introText');
+    const bar = document.getElementById('introBar');
+
+    introLines.forEach((line, i) => {
+        const el = document.createElement('div');
+        el.className = `intro-line ${line.cls}`;
+        el.textContent = line.text;
+        container.appendChild(el);
+
+        setTimeout(() => {
+            el.classList.add('show');
+            bar.style.width = ((i + 1) / introLines.length * 100) + '%';
+        }, line.delay);
+    });
+
+    introTimeout = setTimeout(() => {
+        launchMain();
+    }, 4200);
+}
+
+function skipIntro() {
+    clearTimeout(introTimeout);
+    launchMain();
+}
+
+function launchMain() {
+    document.getElementById('intro').classList.add('bye');
+    document.getElementById('main').classList.add('show');
+    setTimeout(() => {
+        document.getElementById('intro').remove();
+        spawnFloaters();
+    }, 600);
+}
+
+// ─── FLOATING QUOTES ───
+const floaters = [];
+const SPEED_MIN = 0.3, SPEED_MAX = 0.8;
+
+function spawnFloaters() {
+    const arena = document.getElementById('arena');
+    const aw = arena.offsetWidth;
+    const ah = arena.offsetHeight;
+
+    const sizes = ['', 'sz-sm', 'sz-lg'];
+
+    data.forEach((d, i) => {
+        const el = document.createElement('div');
+        const sz = sizes[i % 3];
+        el.className = `floater ${sz}`;
+        el.innerHTML = `
+            <div class="f-num">${String(i + 1).padStart(2, '0')}</div>
+            <div class="f-quote">\u201C${d.quote}\u201D</div>
+            <div class="f-hint">CLICK TO DECODE</div>
+        `;
+        el.addEventListener('click', () => openModal(i));
+
+        // Random start position
+        const w = sz === 'sz-sm' ? 220 : sz === 'sz-lg' ? 360 : 320;
+        const h = 120;
+        const x = Math.random() * (aw - w - 40) + 20;
+        const y = Math.random() * (ah - h - 40) + 20;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = SPEED_MIN + Math.random() * (SPEED_MAX - SPEED_MIN);
+        const vx = Math.cos(angle) * speed;
+        const vy = Math.sin(angle) * speed;
+        const rot = (Math.random() - 0.5) * 4;
+
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.transform = `rotate(${rot}deg)`;
+        el.style.zIndex = Math.floor(Math.random() * 30);
+        el.style.opacity = '0';
+
+        arena.appendChild(el);
+
+        // Stagger appearance
+        setTimeout(() => {
+            el.style.transition = 'opacity 0.5s ease';
+            el.style.opacity = '1';
+            setTimeout(() => { el.style.transition = ''; }, 500);
+        }, i * 80);
+
+        floaters.push({ el, x, y, vx, vy, rot, w: el.offsetWidth, h: el.offsetHeight, paused: false });
+    });
+
+    // Start animation
+    requestAnimationFrame(animate);
+}
+
+let animPaused = false;
+
+function animate() {
+    if (animPaused) { requestAnimationFrame(animate); return; }
+
+    const arena = document.getElementById('arena');
+    if (!arena) return;
+    const aw = arena.offsetWidth;
+    const ah = arena.offsetHeight;
+
+    floaters.forEach(f => {
+        if (f.paused) return;
+
+        f.x += f.vx;
+        f.y += f.vy;
+
+        // Measure actual size once
+        if (!f.measured) {
+            f.w = f.el.offsetWidth;
+            f.h = f.el.offsetHeight;
+            f.measured = true;
+        }
+
+        // Bounce off walls
+        if (f.x <= 0) { f.x = 0; f.vx *= -1; }
+        if (f.x + f.w >= aw) { f.x = aw - f.w; f.vx *= -1; }
+        if (f.y <= 0) { f.y = 0; f.vy *= -1; }
+        if (f.y + f.h >= ah) { f.y = ah - f.h; f.vy *= -1; }
+
+        f.el.style.left = f.x + 'px';
+        f.el.style.top = f.y + 'px';
+    });
+
+    requestAnimationFrame(animate);
+}
+
+// ─── MODAL ───
+let modalIndex = -1;
+
+function openModal(i) {
+    modalIndex = i;
+    const d = data[i];
+    animPaused = true;
+
+    document.getElementById('modalNum').textContent = `QUOTE ${String(i + 1).padStart(2, '0')} OF 30`;
+    document.getElementById('modalQuote').textContent = `\u201C${d.quote}\u201D`;
+    document.getElementById('modalTag').textContent = d.tag;
+    document.getElementById('modalTranslation').textContent = d.translation;
+    document.getElementById('modalComment').textContent = d.comment;
+
+    document.getElementById('modalPrev').style.visibility = i === 0 ? 'hidden' : 'visible';
+    document.getElementById('modalNext').style.visibility = i === data.length - 1 ? 'hidden' : 'visible';
+
+    const overlay = document.getElementById('overlay');
+    overlay.style.display = 'flex';
+    requestAnimationFrame(() => overlay.classList.add('show'));
+}
+
+function closeModal(e) {
+    if (e && e.target !== document.getElementById('overlay')) return;
+    const overlay = document.getElementById('overlay');
+    overlay.classList.remove('show');
+    setTimeout(() => { overlay.style.display = 'none'; }, 300);
+    animPaused = false;
+    modalIndex = -1;
+}
+
+function navModal(dir) {
+    const next = modalIndex + dir;
+    if (next >= 0 && next < data.length) {
+        // Re-trigger animation
+        const modal = document.querySelector('.modal');
+        modal.style.animation = 'none';
+        void modal.offsetWidth;
+        modal.style.animation = '';
+        openModal(next);
+    }
+}
+
+// Keyboard
+document.addEventListener('keydown', (e) => {
+    if (modalIndex >= 0) {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') navModal(-1);
+        if (e.key === 'ArrowRight') navModal(1);
+    }
+});
+
+// Start
+runIntro();
+    </script>
+</body>
+</html>
